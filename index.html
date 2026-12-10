@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>急重症轉診協作平台｜操作原型</title>
+<style>
+:root{font-family:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;color:#172b2a;background:#f4f7f6;--ink:#172b2a;--muted:#536863;--line:#dbe5e1;--green:#006b58;--mint:#e5f4ee;--white:#fff}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:7px;padding:.58rem .8rem;font-weight:650}button:hover{background:#edf5f1}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #008e75;outline-offset:2px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#005443}button:disabled{opacity:.5;cursor:default}svg{width:19px;height:19px;vertical-align:middle;flex:none}.frame{display:grid;grid-template-columns:226px minmax(0,1fr);min-height:100vh}.side{background:#fff;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;gap:10px;align-items:center;padding:0 3px;font-weight:800;line-height:1.3}.mark{display:grid;place-items:center;background:var(--green);color:white;width:39px;height:39px;border-radius:8px;flex:none}.brand small,.sub,small{color:var(--muted);font-size:.83rem;font-weight:500}.navLabel{font-size:.78rem;color:var(--muted);margin:0 0 9px 10px;font-weight:700}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:11px;text-align:left;border-color:transparent;background:transparent}.nav button[aria-current=true]{background:var(--mint);color:var(--green)}.sideFoot{margin-top:auto;border-top:1px solid var(--line);padding:14px 4px 0;font-size:.83rem;color:var(--muted)}.top{min-height:67px;background:#fff;border-bottom:1px solid var(--line);padding:12px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}.topRight,.actions,.toolbar,.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.demo,.tag{display:inline-flex;align-items:center;width:max-content;max-width:100%;border-radius:5px;padding:3px 8px;font-size:.78rem;font-weight:750}.demo,.pending{background:#fff1d9;color:#855017}.accepted,.arrived{background:var(--mint);color:#00624f}.closed{background:#e9edf3;color:#44546d}.urgent{color:#99332b;background:#faebe7}.content{max-width:1500px;margin:auto;padding:26px}.heading{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:1.8rem}h2{font-size:1.1rem}h3{font-size:.96rem}.heading p,.panel p{color:var(--muted);margin-top:5px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:white;border:1px solid var(--line);border-radius:8px;margin-bottom:20px}.stat{padding:14px 16px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}.stat b{display:block;font-size:1.65rem;margin-top:4px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px, .71fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:8px;background:white;min-width:0}.pad{padding:16px}.panelHead{padding:14px 16px;border-bottom:1px solid var(--line)}.toolbar{padding:12px 14px;border-bottom:1px solid var(--line)}input,select,textarea{min-width:0;border:1px solid #cbd8d3;background:white;border-radius:6px;padding:.53rem .62rem;color:var(--ink)}.toolbar input{flex:1;min-width:122px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.87rem}th,td{padding:11px 12px;border-bottom:1px solid var(--line)}th{background:#f5f8f7;color:var(--muted);font-size:.8rem;white-space:nowrap}td small{display:block;margin-top:4px}tbody tr:last-child td{border-bottom:0}tr.sel{background:#edf7f2}td button.link{border:0;background:none;padding:0;color:#006b58;text-align:left}.details{display:grid;gap:13px}.details .panelHead{display:flex;justify-content:space-between;align-items:start;gap:6px}.identity{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin:0}.identity dt{font-size:.8rem;color:var(--muted)}.identity dd{margin:3px 0 0;overflow-wrap:anywhere}.section{border-top:1px solid var(--line);padding-top:12px}.section p{font-size:.88rem;overflow-wrap:anywhere}.files{display:grid;gap:6px;margin-top:8px}.file{display:flex;align-items:center;gap:8px;text-align:left;overflow-wrap:anywhere}.steps{display:flex;justify-content:space-between;gap:6px;margin-top:9px;flex-wrap:wrap}.step{font-size:.8rem;color:var(--muted)}.step.done{color:var(--green);font-weight:750}.actions{margin-top:12px}.form{display:grid;gap:17px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.fields label,.field{display:grid;gap:5px;font-size:.88rem;font-weight:650}.form section+section{border-top:1px solid var(--line);padding-top:14px}.form h2{margin-bottom:12px}.wide{grid-column:span 2}.notice{border-left:3px solid #008a70;background:#edf7f3;padding:10px 12px;color:#335c52;font-size:.88rem;overflow-wrap:anywhere}.empty{padding:22px;color:var(--muted)}dialog{max-width:min(650px,calc(100vw - 28px));width:100%;border:1px solid var(--line);border-radius:8px;padding:18px;color:var(--ink)}dialog::backdrop{background:#152a2780}dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}dialog img,dialog video,canvas{display:block;width:100%;max-height:65vh;object-fit:contain}dialog pre{white-space:pre-wrap}#status{position:fixed;bottom:18px;right:18px;background:#173e35;color:white;padding:10px 15px;border-radius:7px;max-width:calc(100vw - 36px);z-index:5}#status:empty,[hidden]{display:none!important}
+@media(max-width:1060px){.frame{grid-template-columns:178px minmax(0,1fr)}.content{padding:18px}.top{padding-inline:18px}.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.frame{display:block}.side{padding:10px 12px;gap:8px;border-right:0;border-bottom:1px solid var(--line)}.brand small,.navLabel,.sideFoot{display:none}.nav{display:flex;flex-wrap:wrap;gap:2px}.nav button{gap:5px;padding:.4rem;font-size:.82rem}.nav svg{width:15px;height:15px}.top{min-height:0;padding:8px 12px;font-size:.82rem;flex-wrap:wrap}.topRight button{padding:5px 7px}.content{padding:13px}.heading{align-items:flex-start;flex-wrap:wrap;margin-bottom:13px}h1{font-size:1.48rem}.stat{padding:8px 6px}.stat small{font-size:.72rem}.stat b{font-size:1.2rem}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{gap:12px}}
+</style>
+<div class="frame">
+<aside class="side">
+  <div class="brand"><span class="mark" data-icon="activity"></span><div>急重症轉診協作<small style="display:block">桃園區域醫療網絡</small></div></div>
+  <div><div class="navLabel">轉診工作區</div><nav class="nav" aria-label="轉診工作區" id="nav"></nav></div>
+  <div class="sideFoot">健康台灣深耕計畫<br>116 年度試辦原型</div>
+</aside>
+<div>
+  <header class="top"><div id="context"></div><div class="topRight"><span class="demo">示範資料</span><button id="role" type="button">切換院所／角色</button></div></header>
+  <main id="main" class="content"></main>
+</div>
+</div>
+<dialog id="dialog"><header><h2 id="dialogTitle"></h2><button id="close" type="button" aria-label="關閉">×</button></header><div id="dialogBody"></div></dialog>
+<div id="status" role="status"></div>
+<script>
+const icons={activity:'<path d="M3 12h4l3-7 4 14 3-7h4"/>', inbox:'<path d="M4 5h16l2 9v5H2v-5zM2 14h6l2 3h4l2-3h6"/>',out:'<path d="M12 5H5v14h14v-7m-5-7h5v5m0-5-8 8"/>',plus:'<path d="M12 5v14M5 12h14"/>',chart:'<path d="M4 4v16h16M9 15v-4m5 4V8m5 7V5"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6m-6 4h6"/>',camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3"/>',video:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/>',server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hospitals=['林口長庚紀念醫院','示範合作醫院 A','示範合作醫院 B'];
+const diagnoses=['急性心肌梗塞','急性腦中風','重大外傷','主動脈剝離','大量消化道出血','其他大量出血','腹部急症','其他'];
+const reasons=['需後線專科評估','需緊急處置','需加護病房','急性期後下轉／轉回','其他'];
+const states=['待接收','已接收','已到院','已結案'];
+const stateClass=['pending','accepted','arrived','closed'];
+const ecg={name:'ECG 示意圖',kind:'sample',source:'示範附件'};
+const seeds=[
+ ['006',1,0,'林○安','男',62,0,1,'急診','胸痛約 40 分鐘，已完成初步評估。','檢驗結果待補。',0,22,[ecg]],
+ ['005',2,0,'陳○涵','女',71,1,0,'急診','突發單側無力，已完成初步影像檢查。','血糖 128 mg/dL',1,17,[]],
+ ['004',1,0,'張○文','男',48,2,2,'急診','外院完成初步處置。','血紅素 11.2 g/dL',2,54,[]],
+ ['003',2,0,'吳○庭','女',56,6,0,'一般病房','腹痛待專科評估。','檢驗資料已交班。',3,75,[]],
+ ['002',0,1,'李○怡','女',64,1,3,'一般病房','急性期處置後，安排後續照護。','詳轉診摘要。',1,32,[]]
+];
+let cases=seeds.map(([id,from,to,name,sex,age,dx,why,unit,history,labs,state,ago,files])=>({id:'TR-'+id,from,to,name,sex,age,dx:diagnoses[dx],why:reasons[why],unit,history,labs,state,files,eta:state<2?'約 25 分鐘':'',times:Array.from({length:state+1},(_,i)=>Date.now()-(ago-i*6)*60000)}));
+let org=0,admin=false,view='new',selected,filter={q:'',state:'',dx:''},attachments=[],timer;
+const tabs={new:['plus','轉出登錄'],inbox:['inbox','接收名單'],out:['out','轉出名單'],manage:['chart','後台管理']};
+const mask=s=>s.length>1?s[0]+'○'+(s.length>2?s.slice(-1):''):s+'○';
+const displayedName=c=>esc(c.name.includes('○')?c.name:mask(c.name));
+const time=t=>new Intl.DateTimeFormat('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}).format(t);
+const toast=s=>{clearTimeout(timer);$('status').textContent=s;timer=setTimeout(()=>$('status').textContent='',3600)};
+const scoped=()=>view==='out'?cases.filter(c=>c.from===org):view==='inbox'?cases.filter(c=>c.to===org):admin?cases:cases.filter(c=>c.to===org);
+function go(v){view=v; filter={q:'',state:'',dx:''}; selected=scoped()[0]?.id; if(v==='new') attachments=[]; render()}
+function render(){
+ $('context').textContent=hospitals[org]+' ／ '+(admin?'管理者（模擬）':'醫護人員（模擬）');
+ $('nav').innerHTML=Object.entries(tabs).map(([k,[i,l]])=>'<button data-view="'+k+'" aria-current="'+(k===view)+'">'+icon(i)+l+'</button>').join('');
+ if(view==='new'){form();return}
+ const intro={inbox:'追蹤轉入個案與到院前準備',out:'追蹤本院轉出、下轉與轉回個案',manage:admin?'全網絡示範個案':'本院接收之示範個案'}[view];
+ $('main').innerHTML='<div class="heading"><div><h1>'+tabs[view][1]+'</h1><p>'+intro+'</p></div><button class="primary" data-view="new">'+icon('plus')+' 新增轉診</button></div><div class="stats" id="stats"></div>'+(view==='manage'?'<section class="panel pad" id="summary" style="margin-bottom:16px"></section>':'')+'<div class="layout"><section class="panel"><div class="panelHead"><h2>轉診個案</h2></div><div class="toolbar"><input id="query" placeholder="搜尋編號、院所或診斷" aria-label="搜尋個案"><select id="stateFilter" aria-label="依狀態篩選">'+options(states,'全部狀態')+'</select><select id="dxFilter" aria-label="依疾病篩選">'+options(diagnoses,'全部疾病')+'</select></div><div id="list" class="scroll"></div></section><section class="panel" id="details" aria-label="個案詳情"></section></div>';
+ const pool=scoped();
+ $('stats').innerHTML=states.map((label,i)=>'<div class="stat"><small><span class="tag '+stateClass[i]+'">'+label+'</span></small><b>'+pool.filter(c=>c.state===i).length+'</b></div>').join('');
+ if(view==='manage'){
+ const durations=pool.filter(c=>c.times.length>2).map(c=>Math.round((c.times[2]-c.times[0])/60000));
+ const groups=Object.entries(pool.reduce((a,c)=>(a[c.dx]=(a[c.dx]||0)+1,a),{}));
+ $('summary').innerHTML='<h2>疾病分類與時間統計</h2><p>'+groups.map(([dx,n])=>esc(dx)+' '+n+' 件').join(' ／ ')+'</p><p>通報至到院平均 '+(durations.length?Math.round(durations.reduce((a,b)=>a+b,0)/durations.length)+' 分鐘（'+durations.length+' 件）':'暫無資料')+'</p>';}
+ for(const [id,key] of [['query','q'],['stateFilter','state'],['dxFilter','dx']]){
+ $(id).value=filter[key];$(id).addEventListener(id==='query'?'input':'change',e=>{filter[key]=e.target.value;list()})}
+ list();
+}
+function options(items,placeholder){return (placeholder?'<option value="">'+placeholder+'</option>':'')+items.map(s=>'<option>'+esc(s)+'</option>').join('')}
+function list(){
+ const q=filter.q.trim().toLowerCase();
+ const pool=scoped().filter(c=>(!filter.state||states[c.state]===filter.state)&&(!filter.dx||c.dx===filter.dx||(!diagnoses.includes(c.dx)&&filter.dx==='其他'))&&[c.id,c.dx,hospitals[c.from],hospitals[c.to]].some(v=>v.toLowerCase().includes(q)));
+ if(!pool.some(c=>c.id===selected))selected=pool[0]?.id;
+ $('list').innerHTML=pool.length?'<table><thead><tr><th>個案編號</th><th>'+(view==='out'?'接收院所':'轉出院所')+'</th><th>主診斷</th><th>狀態</th></tr></thead><tbody>'+pool.map(c=>'<tr class="'+(c.id===selected?'sel':'')+'"><td><button class="link" data-case="'+c.id+'">'+c.id+'</button><small>'+displayedName(c)+'</small></td><td>'+esc(hospitals[view==='out'?c.to:c.from])+'<small>'+esc(c.unit)+'</small></td><td>'+esc(c.dx)+'</td><td><span class="tag '+stateClass[c.state]+'">'+states[c.state]+'</span></td></tr>').join('')+'</tbody></table>':'<div class="empty">目前沒有符合條件的個案。</div>';
+ detail(pool.find(c=>c.id===selected));
+}
+function detail(c){
+ if(!c){$('details').innerHTML='<div class="empty">無個案可顯示。</div>';return}
+ const pairs=[['病人',displayedName(c)+' ・ '+esc(c.sex)+' ・ '+esc(c.age)+' 歲'],['預計抵達',esc(c.eta||'—')],['轉出院所',esc(hospitals[c.from])],['接收院所',esc(hospitals[c.to])],['轉診原因',esc(c.why)],['身分證字號','DEMO••••']];
+ const canUpdate=c.to===org&&!admin&&c.state<3;
+ $('details').innerHTML='<div class="panelHead"><div><small>'+c.id+'</small><h2>'+esc(c.dx)+'</h2></div><span class="tag '+stateClass[c.state]+'">'+states[c.state]+'</span></div><div class="pad details"><dl class="identity">'+pairs.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl><div class="section"><h3>臨床交班</h3><p>'+esc(c.history||'無補充病史')+'</p><p>重要檢驗：'+esc(c.labs||'未填')+'</p></div><div class="section"><h3>重要影像</h3><div class="files">'+(c.files.map((f,i)=>'<button class="file" data-file="'+i+'">'+icon(f.kind==='pacs'?'server':f.kind==='video'?'video':'file')+' '+esc(f.name)+' <small>・ '+esc(f.source)+'</small></button>').join('')||'<small>尚無附件</small>')+'</div></div><div class="section"><h3>轉診進度</h3><div class="steps">'+['已通報',...states.slice(1)].map((s,i)=>'<span class="step '+(i<=c.state?'done':'')+'">'+s+(c.times[i]?' '+time(c.times[i]):'')+'</span>').join('')+'</div>'+(canUpdate?'<div class="actions"><button class="primary" data-advance>'+['確認接收','登記到院','完成結案'][c.state]+'</button></div>':'')+'</div></div>';
+}
+function form(){
+ $('main').innerHTML='<div class="heading"><div><h1>轉出登錄</h1><p>建立院際急重症轉診通報</p></div><button id="sample">填入示範個案</button></div><form id="transfer" class="panel pad form"><section><h2>院所與病人</h2><div class="fields"><label>轉出醫院<input value="'+hospitals[org]+'" readonly></label><label>轉出單位<select name="unit">'+options(['急診','加護病房','一般病房'])+'</select></label><label>目的醫院<select required name="to">'+options(hospitals.filter((_,i)=>i!==org),'請選擇')+'</select></label><label>病人姓名<input required name="name" placeholder="例：林○安" maxlength="20"></label><label>性別<select name="sex">'+options(['未填','女','男','其他'])+'</select></label><label>年齡<input required type="number" min="0" max="130" name="age"></label><label>身分證字號（健保雲端查詢用途）<input name="identity" value="DEMO••••" disabled></label><label>目的醫院是否滿床<input id="capacity" value="待選擇院所" readonly></label><label>預計抵達<input name="eta" placeholder="例：約 25 分鐘" maxlength="30"></label></div></section><section><h2>臨床交班</h2><div class="fields"><label>主診斷<select required name="dx">'+options(diagnoses,'請選擇')+'</select></label><label>轉診原因<select required name="why">'+options(reasons,'請選擇')+'</select></label><label id="dxOther" hidden>其他診斷<input name="dxText" maxlength="60"></label><label id="whyOther" hidden>其他原因<input name="whyText" maxlength="60"></label><label class="wide">重點病史與已完成處置<textarea name="history" rows="2" maxlength="500"></textarea></label><label>重要檢驗數值<textarea name="labs" rows="2" maxlength="300"></textarea></label></div></section><section><h2>重要影像</h2><div class="actions"><button type="button" id="photoBtn">'+icon('camera')+' 手機拍照</button><button type="button" id="videoBtn">'+icon('video')+' 手機錄影</button><button type="button" id="chooseBtn">'+icon('file')+' 選擇檔案</button><button type="button" id="pacsBtn">'+icon('server')+' PACS 影像（模擬）</button></div><input hidden id="photo" type="file" accept="image/*" capture="environment"><input hidden id="video" type="file" accept="video/*" capture="environment"><input hidden id="choose" type="file" accept="image/*,video/*" multiple><div id="attached" class="files"></div></section><div class="notice">示範環境，請勿輸入真實個資或選取臨床影像。附件僅供當前頁面預覽。</div><div class="actions"><button class="primary" type="submit">送出示範通報</button><button type="button" data-view="out">取消</button></div></form>';
+ const f=$('transfer'), e=f.elements;
+ function fields(){
+  for(const k of ['dx','why']){const other=e[k].value==='其他';$(k+'Other').hidden=!other;e[k+'Text'].required=other;e[k+'Text'].disabled=!other}
+  $('capacity').value=e.to.value?(hospitals.indexOf(e.to.value)===2?'已滿床 ・ 示範':'未滿床 ・ 示範'):'待選擇院所';
+ }
+ f.addEventListener('change',fields);
+ $('sample').onclick=()=>{Object.entries({name:'林○安',sex:'男',age:62,dx:diagnoses[0],why:reasons[1],to:hospitals[org===0?1:0],history:'胸痛約 40 分鐘，已完成初步評估。',labs:'檢驗結果待補。',eta:'約 25 分鐘'}).forEach(([k,v])=>e[k].value=v);if(!attachments.includes(ecg))attachments.push(ecg);fields();attached();};
+ for(const [id,source] of [['photo','手機拍照'],['video','手機錄影'],['choose','本機檔案']]){
+  $(id+'Btn').onclick=()=>$(id).click();
+  $(id).onchange=()=>{for(const file of $(id).files){if(!/^(image|video)\//.test(file.type))continue;attachments.push({name:file.name,kind:file.type.startsWith('video/')?'video':'image',source,url:URL.createObjectURL(file)});}$(id).value='';attached();}
+ }
+ $('pacsBtn').onclick=()=>{show('PACS 影像介接（模擬）','<p class="notice">範例流程：以院所與檢查識別碼關聯影像，接收端從個案附件開啟。介接方式、身分比對及授權由合作院所共同確認。</p><p style="margin:14px 0">示範檢查：CT 腦部 ／ DEMO-STUDY-001</p><button class="primary" id="attachPacs">加入示範檢查</button>');$('attachPacs').onclick=()=>{if(!attachments.some(a=>a.kind==='pacs'))attachments.push({name:'CT 腦部・DEMO-STUDY-001',kind:'pacs',source:'PACS 模擬'});attached();$('dialog').close();};};
+ f.onsubmit=event=>{event.preventDefault();const d=Object.fromEntries(new FormData(f));if(!d.name.trim()) {toast('請填寫示範姓名');return}
+  const id='TR-'+String(cases.length+2).padStart(3,'0');
+  cases.unshift({...d,id,from:org,to:hospitals.indexOf(d.to),dx:d.dx==='其他'?d.dxText:d.dx,why:d.why==='其他'?d.whyText:d.why,state:0,times:[Date.now()],files:attachments});attachments=[];go('out');toast('已送出 '+id+' 示範通報');};
+ attached();
+}
+function attached(){$('attached').innerHTML=attachments.map((f,i)=>'<div class="toolbar"><span>'+esc(f.name)+' <small>'+esc(f.source)+'</small></span><button type="button" data-draft="'+i+'">預覽</button><button type="button" data-remove="'+i+'">移除</button></div>').join('')||'<small>尚無附件</small>'}
+function show(title,body){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;if(!$('dialog').open)$('dialog').showModal()}
+function preview(f){
+ if(f.kind==='sample'){
+  show(f.name,'<canvas id="ecg" width="600" height="220" aria-label="非診斷用途的心電圖示意波形"></canvas><p class="sub">合成波形，僅供介面示範。</p>');
+  const ctx=$('ecg').getContext('2d');ctx.fillStyle='#fff7f6';ctx.fillRect(0,0,600,220);ctx.strokeStyle='#f2d4d0';ctx.beginPath();for(let x=0;x<=600;x+=12){ctx.moveTo(x,0);ctx.lineTo(x,220)}for(let y=0;y<=220;y+=12){ctx.moveTo(0,y);ctx.lineTo(600,y)}ctx.stroke();ctx.strokeStyle='#21554d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,110);for(let x=0;x<600;x+=120)for(const [dx,y] of [[15,110],[25,104],[34,110],[41,110],[48,119],[53,64],[59,136],[66,110],[79,110],[90,94],[103,110],[120,110]])ctx.lineTo(x+dx,y);ctx.stroke();return;
+ }
+ if(f.kind==='pacs'){show(f.name,'<p class="notice">已關聯示範檢查。正式介接後，這裡可依授權開啟院方核准的影像檢視方式。</p>');return}
+ show(f.name,f.kind==='video'?'<video controls playsinline src="'+f.url+'"></video>':'<img alt="影像附件預覽" src="'+f.url+'">');
+}
+function role(){show('切換示範院所與角色','<form id="roles" class="form"><label class="field">院所<select name="org">'+options(hospitals)+'</select></label><label class="field">角色<select name="role">'+options(['醫護人員','管理者'])+'</select></label><div class="actions"><button class="primary">進入工作區</button></div></form>');const f=$('roles');f.elements.org.value=hospitals[org];f.elements.role.value=admin?'管理者':'醫護人員';f.onsubmit=e=>{e.preventDefault();org=hospitals.indexOf(f.elements.org.value);admin=f.elements.role.value==='管理者';$('dialog').close();go(admin?'manage':'inbox');};}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.view){go(d.view);return}
+ if(d.case){selected=d.case;list();$('details').scrollIntoView({block:'nearest'});return}
+ const c=cases.find(c=>c.id===selected);
+ if(d.advance!==undefined&&c&&c.to===org&&!admin&&c.state<3){c.state++;c.times.push(Date.now());render();toast(states[c.state]);return}
+ if(d.file!==undefined&&c?.files[d.file])preview(c.files[d.file]);
+ if(d.draft!==undefined&&attachments[d.draft])preview(attachments[d.draft]);
+ if(d.remove!==undefined){const [f]=attachments.splice(Number(d.remove),1);if(f?.url)URL.revokeObjectURL(f.url);attached()}
+});
+$('role').onclick=role;$('close').onclick=()=>$('dialog').close();$('dialog').addEventListener('close',()=>{$('dialogBody').replaceChildren()});
+render();
+</script>
+</html>
